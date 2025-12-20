@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: dark;
+}
+
 /* Tailwind v4'te renk ve fontları burada tanımlıyoruz */
 @theme {
   /* RENKLER */

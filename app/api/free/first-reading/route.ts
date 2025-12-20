@@ -3,8 +3,39 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { openai, FreeReadingResponse } from "@/lib/openai";
 
+const MIN_BIRTHDATE_UTC = Date.UTC(1900, 0, 1);
+const MAX_BIRTHDATE_UTC = Date.UTC(2026, 11, 31);
+
 const bodySchema = z.object({
-  birthDate: z.string().min(4, "birthDate gerekli"),
+  birthDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Geçerli bir doğum tarihi gir")
+    .refine((value) => {
+      const [yStr, mStr, dStr] = value.split("-");
+      const y = Number(yStr);
+      const m = Number(mStr);
+      const d = Number(dStr);
+
+      if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) {
+        return false;
+      }
+
+      const utc = Date.UTC(y, m - 1, d);
+      if (!Number.isFinite(utc)) {
+        return false;
+      }
+
+      const dt = new Date(utc);
+      if (
+        dt.getUTCFullYear() !== y ||
+        dt.getUTCMonth() !== m - 1 ||
+        dt.getUTCDate() !== d
+      ) {
+        return false;
+      }
+
+      return utc >= MIN_BIRTHDATE_UTC && utc <= MAX_BIRTHDATE_UTC;
+    }, "Doğum tarihi 1900-2026 arasında olmalı"),
   birthTime: z.string().optional().default(""),
   birthLocation: z.string().optional().default(""),
 });

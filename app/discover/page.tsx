@@ -101,6 +101,8 @@ export default function DiscoverPage() {
                       <input
                         className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 ring-1 ring-inset ring-white/20 bg-white/5 focus:ring-primary h-14 placeholder:text-white/40 p-[15px] rounded-r-none border-r-0 text-base font-normal leading-normal"
                         type="date"
+                        min="1900-01-01"
+                        max="2026-12-31"
                         value={birthDate}
                         onChange={(e) => setBirthDate(e.target.value)}
                       />

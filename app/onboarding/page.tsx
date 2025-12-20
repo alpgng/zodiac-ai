@@ -111,6 +111,8 @@ export default function OnboardingPage() {
                         <input
                           className="form-input flex h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-white/20 bg-white/5 p-[15px] text-base font-normal leading-normal text-white placeholder:text-white/40 focus:border-primary focus:outline-0 focus:ring-0"
                           type="date"
+                          min="1900-01-01"
+                          max="2026-12-31"
                           value={birthDate}
                           onChange={(e) => setBirthDate(e.target.value)}
                         />
