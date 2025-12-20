@@ -105,7 +105,7 @@ export default function ComingSoonPage() {
               <footer className="flex flex-col gap-6 px-5 py-10 text-center @container border-t border-gray-200 dark:border-primary/20 mt-10">
                 
                 <p className="text-gray-500 dark:text-violet-300 text-base font-normal leading-normal">
-                  © 2024 Burç Yorumları. Tüm hakları saklıdır.
+                  © 2025 Burç Yorumları. Tüm hakları saklıdır.
                 </p>
               </footer>
             </div>
