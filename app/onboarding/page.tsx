@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FreeReadingResponse } from "@/lib/openai";
 
 const HERO_IMAGE =
@@ -13,6 +13,18 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<FreeReadingResponse | null>(null);
+  const resultSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!result || !resultSectionRef.current) {
+      return;
+    }
+
+    resultSectionRef.current.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [result]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -158,7 +170,7 @@ export default function OnboardingPage() {
 
           {/* Eğer sonuç geldiyse gösterelim */}
           {result && (
-            <section className="pb-10">
+            <section ref={resultSectionRef} className="pb-10">
               <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                 <div className="rounded-xl border border-white/20 bg-white/5 p-6 space-y-4">
                   <h2 className="text-2xl font-bold">
